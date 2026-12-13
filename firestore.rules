@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Machine collection
+    match /machines/{machineId} {
+      allow read, write: if true;
+      // For production, replace with:
+      // allow read, write: if request.auth != null;
+    }
+    
+    // Rental records collection  
+    match /rental_records/{recordId} {
+      allow read, write: if true;
+      // For production, replace with:
+      // allow read, write: if request.auth != null;
+    }
+  }
+}
